@@ -24,6 +24,30 @@
           "value": "这个问题询问两个拟单射函数复合后，比较正整数倍处的函数值是否仍能区分原来的输入。"
         }
       },
+      "review": {
+        "boundary_cases": "The source allows one in every input position and excludes zero. Positive products and the output guard ensure the arbitrary extensions of f and g at zero have no effect.",
+        "correspondence": {
+          "conclusion": "The universally quantified positive closure assertion has conclusion pongsriiam_quasi_injective (f ∘ g), exactly the property queried in the opening yes-or-no question.",
+          "correspondence": "Restriction of the Lean total natural functions to positive inputs and arbitrary extension at zero identify the source and Lean domains without altering the guards or the tested equalities.",
+          "definitions": "The helper pongsriiam_quasi_injective agrees with Definition 1, requiring equality at every common positive multiple to imply equality of the starting positive inputs.",
+          "hypotheses": "Both factors satisfy the same definition, f has complex values, and g has positive natural values on all positive inputs so their composition is defined on the positive integers.",
+          "reviewer": "site-review-UASY6T6eInMKR3_l59Camjnd6j27hAYe6wxEjwhzkg8",
+          "scope": "The first question of Question 19 is the complete scope. The later pair classification and the discussion of a weaker sufficient condition have separate coordinates and are outside this proposition.",
+          "source_statement": "Page 11, Question 19 opens by supposing f and g quasi-injective and asking if their composition f ◦ g is quasi-injective. Page 2 supplies Definition 1 and the positive integer convention."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines its own shared predicate, using only natural number arithmetic, order, equality, complex values and ordinary composition. The upstream theorem is reserved for the later disproof.",
+        "domains": "All a,b,n in the test are positive integers. The outer map takes complex values and the inner map takes positive integer values at positive inputs. The Lean types ℕ and ℂ together with the guards realize these domains.",
+        "evidence": {
+          "audit_sha256": "673fe25f6390758cef1bdbca5019f94495f98b5b4e2fa7807a3112f0cc67cf13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8cd5d78054431a41dbf61bf250983b7d5e86328b5648ad4b27dc7e1d0129a5f"
+        },
+        "nonvacuity": "The identity on positive naturals and its complex-valued natural cast satisfy both quasi-injectivity hypotheses using n=1, and the identity satisfies the positive-output guard.",
+        "preparer": "site-publication-dc5b4c7c0e069e525e6a8162c440b16e250801b3",
+        "reviewer": "site-review-UASY6T6eInMKR3_l59Camjnd6j27hAYe6wxEjwhzkg8",
+        "source_sha256": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6",
+        "target_digest": "7b8df1fd4f879ec43bc22291e81e44b5a17243dfc1d9ebaa8c464276392eeb4f"
+      },
       "source": {
         "authors": [
           "Prapanpong Pongsriiam"
@@ -34,7 +58,7 @@
         "revision": "dc5b4c7c0e069e525e6a8162c440b16e250801b3",
         "sha256": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b8df1fd4f879ec43bc22291e81e44b5a17243dfc1d9ebaa8c464276392eeb4f"
     }
   }

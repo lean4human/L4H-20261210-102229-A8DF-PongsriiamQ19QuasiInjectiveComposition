@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guards include the unit a=1, b=1 and n=1 and exclude zero inputs and zero multipliers. Values of an extension at zero cannot enter these tests since positive products remain positive.",
+      "clause": "quasi-injective-definition",
+      "conclusion": "The equality hypothesis entails a = b, precisely as Definition 1 states. This implication is embedded in both factor assumptions and the composition property.",
+      "definitions": "The shared helper expresses quasi-injectivity by comparing f (a * n) with f (b * n). The polymorphic value type is needed to use the same equality test for complex-valued and natural-valued functions.",
+      "dependencies": "Natural number multiplication and equality, with arbitrary value type equality, suffice for the definition. Mathlib supplies the natural and complex types used at the target.",
+      "hypotheses": "The pair and every tested multiplier have lower bound one. The assumed equality holds at every common positive multiplier and there is no extra injectivity, monotonicity or arithmetic hypothesis.",
+      "nonvacuity": "For instance the complex cast of the identity on positive naturals satisfies the condition by considering n=1. Hence this property has genuine instances within each relevant value type.",
+      "quantifiers": "Definition 1 on page 2 quantifies over every positive pair a,b, then assumes equality for every positive common multiplier n. Lean implements exactly these nested universal quantifiers and implications.",
+      "scope_and_credit": "The mathematical property is Prapanpong Pongsriiam’s Definition 1 on printed and PDF page 2 of the 2021 JIS article. The helper follows that wording with an explicit positivity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean totalizes both maps on ℕ and tests them only on positive integers. Restricting such maps gives the paper domains, and any maps on the positive integers extend arbitrarily at zero without changing the property.",
+      "clause": "factor-domains-and-quasi-injectivity",
+      "conclusion": "The three implications deliver the closure assertion for every admissible pair. They state the conditional from the paper and lead to the single quasi-injectivity conclusion of f composed with g.",
+      "definitions": "The paper defines arithmetic quasi-injectivity for maps from positive integers to complex numbers and discusses positive-integer self-maps immediately afterward. Applying f after g requires g to take positive integer values.",
+      "dependencies": "The only mathematical definitions invoked here are the shared quasi-injectivity predicate, natural-number positivity, and the natural and complex codomains supplied by Mathlib.",
+      "hypotheses": "Quasi-injectivity is required of both factors, and g at every positive input has positive output. No surjectivity, complete multiplicativity, special arithmetic function or iteration order is imposed.",
+      "nonvacuity": "Positive-integer identity and its complex-valued cast satisfy the factor assumptions, with the inner identity taking positive inputs to positive outputs. The quantified pair class therefore contains instances.",
+      "quantifiers": "The opening of Question 19 supposes arbitrary quasi-injective f and g. The Lean target universally quantifies over the full function spaces, then assumes the positivity and quasi-injectivity properties.",
+      "scope_and_credit": "Question 19 starts with this arbitrary-pair closure question on page 11. The positive-integer self-map convention for the inner map derives from the domains on page 2 and the need for well-defined composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bounds allow n=1 and g n=1. No restriction on g 0 or f 0 is needed because a positive product fed to g has positive output, and the composition never evaluates f at zero in the tests.",
+      "clause": "positive-input-and-output-guards",
+      "conclusion": "For any positive input to the composition, the guard makes the intermediate value positive. Thus evaluating f at g n is the meaningful evaluation in the paper, even though Lean functions are total on natural numbers.",
+      "definitions": "The lower bound 1 ≤ n realizes the positive integer set in the manuscript. The inequality 1 ≤ g n encodes the requirement that each relevant output is in the domain of f.",
+      "dependencies": "The guard uses natural number order only. The shared positivity convention is explicitly established by the paragraph immediately after Definition 1 of the article.",
+      "hypotheses": "The explicit guard on g is retained in the frozen target. The guards on a,b,n are in the helper predicate, so the same restriction holds for the two individual functions and their composite.",
+      "nonvacuity": "The inner identity map satisfies the guard for all positive inputs. Since it is also quasi-injective by the test n=1, the positivity requirement is compatible with the factor hypotheses.",
+      "quantifiers": "Every positive input n of g is included in the output-positivity condition. The shared predicate independently quantifies over all a,b,n with lower bound one.",
+      "scope_and_credit": "The frozen manuscript explains the domain compatibility implicit in the positive-integer composition in Question 19. The requirement follows from the definition and domains on page 2, rather than introducing the later sufficient condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All tested arguments of the composite are positive products a*n and b*n, so g sends them into the positive domain of f. The unit multiplier remains included and there is no special assumption when the inputs coincide.",
+      "clause": "composition-closure",
+      "conclusion": "The registered proposition is the universal affirmative closure claim asked as a yes-or-no question in the first two sentences of Question 19. The negation is the appropriate target for a disproof.",
+      "definitions": "Function composition f ∘ g maps each n to f (g n). Applying the very same predicate to it gives equality of f (g (a * n)) and f (g (b * n)) for all positive n implying a = b.",
+      "dependencies": "Lean uses Function.comp in the conclusion and the previously defined predicate to test the composite. The fixed source target imports Mathlib only and contains no upstream solution dependency.",
+      "hypotheses": "This conclusion depends on the two quasi-injectivity assumptions and the positive-output guard only. The paper’s sufficient condition involving surjectivity and complete multiplicativity is discussed afterward.",
+      "nonvacuity": "Taking f to be the positive-integer identity with complex values and g the positive-integer identity gives an admissible composition satisfying the test. General closure is a substantive claim about all admissible pairs.",
+      "quantifiers": "Under the universal quantifiers over f and g, the conclusion again applies to all positive a,b and assumes equality at every positive shared multiplier n in the composed function.",
+      "scope_and_credit": "The first closure question belongs to Pongsriiam, JIS 24 (2021), Question 19, p. 11. Classification of pairs and seeking weaker sufficient conditions are distinct later parts of that item. A fixed TrureTuring result supplies a negative answer to the closure question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8cd5d78054431a41dbf61bf250983b7d5e86328b5648ad4b27dc7e1d0129a5f",
+  "repository": "lean4human/L4H-20261210-102229-A8DF-PongsriiamQ19QuasiInjectiveComposition",
+  "reviewer_operation": "site-review-UASY6T6eInMKR3_l59Camjnd6j27hAYe6wxEjwhzkg8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the full opening composition question on printed and PDF page 11 with Definition 1 and the following paragraph on page 2 of the fixed 2021 article. The frozen README and both decoded publication translations contain the positive integer domain, the common multiplier equality test, the quantifier over every positive multiplier, the implication a=b, the complex-valued outer map, the positive integer inner map, the two quasi-injectivity hypotheses, and the closure conclusion in the order f ◦ g. Each is accounted for by the anchored clauses and the frozen target. The subsequent pair-classification question and search for a weaker sufficient condition are distinct tasks and have their own source coordinates. The paper leaves this universal closure question unanswered and states a sufficient condition. The separate fixed TrureTuring declaration answers the first question negatively, which is consistent with registering the affirmative proposition for either proof direction.",
+  "source_digest": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6",
+  "target_id": "proposition"
+}
