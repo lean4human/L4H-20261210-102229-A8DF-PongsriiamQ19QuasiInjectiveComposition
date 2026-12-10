@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\mathbb{N}_{>0}$ for the positive integers. A function $h$ on $\\mathbb{N}_{>0}$ is quasi-injective if, for all $a,b\\in\\mathbb{N}_{>0}$, the equalities $h(an)=h(bn)$ for every $n\\in\\mathbb{N}_{>0}$ imply $a=b$.",
+      "id": "quasi-injective-definition",
+      "lean_fragment": "def pongsriiam_quasi_injective {α : Type} (f : ℕ → α) : Prop :=\n  ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →\n    (∀ n : ℕ, 1 ≤ n → f (a * n) = f (b * n)) → a = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f\\colon\\mathbb{N}_{>0}\\to\\mathbb{C}$ and $g\\colon\\mathbb{N}_{>0}\\to\\mathbb{N}_{>0}$ be quasi-injective.",
+      "id": "factor-domains-and-quasi-injectivity",
+      "lean_fragment": "∀ (f : ℕ → ℂ) (g : ℕ → ℕ),\n    (∀ n : ℕ, 1 ≤ n → 1 ≤ g n) →\n    pongsriiam_quasi_injective f → pongsriiam_quasi_injective g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tests use positive integers $a,b,n$. The inner function $g$ takes positive integer values at positive inputs, so each $g(n)$ lies in the domain of $f$.",
+      "id": "positive-input-and-output-guards",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → 1 ≤ g n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $f\\circ g$, given by $(f\\circ g)(n)=f(g(n))$, be quasi-injective?",
+      "id": "composition-closure",
+      "lean_fragment": "pongsriiam_quasi_injective (f ∘ g)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc5b4c7c0e069e525e6a8162c440b16e250801b3",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition captures the complete first yes-or-no question of Question 19 with arbitrary positive-integer arithmetic functions and a well-defined composition. It allows a proof of closure or a proof of its negation.",
+      "credit": "Prapanpong Pongsriiam introduced the question in the 2021 Journal of Integer Sequences article, Definition 1 and Question 19 on pages 2 and 11. The fixed TrureTuring refutation is credited separately as a subsequent formal answer.",
+      "motivation": "Quasi-injectivity asks whether equality along all shared positive multiples determines the original input. The composition question asks whether this ability to distinguish inputs survives successive application of two such functions.",
+      "statement": "Write $\\mathbb{N}_{>0}$ for the positive integers. A function $h$ on $\\mathbb{N}_{>0}$ is quasi-injective if, for all $a,b\\in\\mathbb{N}_{>0}$, the equalities $h(an)=h(bn)$ for every $n\\in\\mathbb{N}_{>0}$ imply $a=b$.\n\nLet $f\\colon\\mathbb{N}_{>0}\\to\\mathbb{C}$ and $g\\colon\\mathbb{N}_{>0}\\to\\mathbb{N}_{>0}$ be quasi-injective. Must $f\\circ g$, given by $(f\\circ g)(n)=f(g(n))$, be quasi-injective?",
+      "title": "Pongsriiam’s Question 19 on composition of quasi-injective functions"
+    },
+    "zh": {
+      "contribution": "冻结命题以正整数定义域、复值外层及正整数值内层表达第19问的完整首问，并保留两个函数均为拟单射的假设。该目标可被证明或否证。",
+      "credit": "原问题及定义出自 Prapanpong Pongsriiam 2021 年发表于 Journal of Integer Sequences 的论文，第2页定义1及第11页第19问。后续否证归功于固定提交中的 TrureTuring 声明。",
+      "motivation": "拟单射要求比较两个正整数的所有同倍数处的函数值就能区分原来的输入。第19问询问两个满足这种性质的函数先后作用时，复合函数是否仍具有该性质。",
+      "statement": "记 $\\mathbb{N}_{>0}$ 为正整数集。若对任意 $a,b\\in\\mathbb{N}_{>0}$，只要对每个 $n\\in\\mathbb{N}_{>0}$ 都有 $h(an)=h(bn)$，就能推出 $a=b$，则称定义在 $\\mathbb{N}_{>0}$ 上的函数 $h$ 为拟单射。\n\n设 $f\\colon\\mathbb{N}_{>0}\\to\\mathbb{C}$ 与 $g\\colon\\mathbb{N}_{>0}\\to\\mathbb{N}_{>0}$ 均为拟单射。由 $(f\\circ g)(n)=f(g(n))$ 定义的复合函数 $f\\circ g$ 是否必为拟单射？",
+      "title": "Pongsriiam 第 19 问：拟单射函数的复合"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102229-A8DF-PongsriiamQ19QuasiInjectiveComposition",
+  "review_scope": {
+    "boundary_cases": "The source allows one in every input position and excludes zero. Positive products and the output guard ensure the arbitrary extensions of f and g at zero have no effect.",
+    "correspondence": {
+      "conclusion": "The universally quantified positive closure assertion has conclusion pongsriiam_quasi_injective (f ∘ g), exactly the property queried in the opening yes-or-no question.",
+      "correspondence": "Restriction of the Lean total natural functions to positive inputs and arbitrary extension at zero identify the source and Lean domains without altering the guards or the tested equalities.",
+      "definitions": "The helper pongsriiam_quasi_injective agrees with Definition 1, requiring equality at every common positive multiple to imply equality of the starting positive inputs.",
+      "hypotheses": "Both factors satisfy the same definition, f has complex values, and g has positive natural values on all positive inputs so their composition is defined on the positive integers.",
+      "reviewer": "site-review-UASY6T6eInMKR3_l59Camjnd6j27hAYe6wxEjwhzkg8",
+      "scope": "The first question of Question 19 is the complete scope. The later pair classification and the discussion of a weaker sufficient condition have separate coordinates and are outside this proposition.",
+      "source_statement": "Page 11, Question 19 opens by supposing f and g quasi-injective and asking if their composition f ◦ g is quasi-injective. Page 2 supplies Definition 1 and the positive integer convention."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and defines its own shared predicate, using only natural number arithmetic, order, equality, complex values and ordinary composition. The upstream theorem is reserved for the later disproof.",
+    "domains": "All a,b,n in the test are positive integers. The outer map takes complex values and the inner map takes positive integer values at positive inputs. The Lean types ℕ and ℂ together with the guards realize these domains.",
+    "nonvacuity": "The identity on positive naturals and its complex-valued natural cast satisfy both quasi-injectivity hypotheses using n=1, and the identity satisfies the positive-output guard.",
+    "preparer": "site-publication-dc5b4c7c0e069e525e6a8162c440b16e250801b3",
+    "reviewer": "site-review-UASY6T6eInMKR3_l59Camjnd6j27hAYe6wxEjwhzkg8",
+    "source_sha256": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6",
+    "target_digest": "7b8df1fd4f879ec43bc22291e81e44b5a17243dfc1d9ebaa8c464276392eeb4f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Prapanpong Pongsriiam"
+    ],
+    "locator": "§4, Question 19, opening composition question, printed and PDF p. 11. §1, Definition 1 and the paragraph immediately following it, printed and PDF p. 2.",
+    "path": "README.md",
+    "prior_credit": "Pongsriiam posed the closure question in the 2021 article and gave a sufficient condition based on the inner function being surjective and completely multiplicative. The fixed TrureTuring declaration supplies a counterexample to the universal closure assertion.",
+    "revision": "dc5b4c7c0e069e525e6a8162c440b16e250801b3",
+    "sha256": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6"
+  },
+  "source_digest": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6",
+  "sources": {
+    "README.md": {
+      "sha256": "d6044d72d65ce0c79d6017bc8bbb45d7810ba30d8672c8aa22453b1a6103a4d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Equality at every shared positive multiplier forces the two positive inputs to agree. -/\ndef pongsriiam_quasi_injective {α : Type} (f : ℕ → α) : Prop :=\n  ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →\n    (∀ n : ℕ, 1 ≤ n → f (a * n) = f (b * n)) → a = b\n\n/-- The composition question in Pongsriiam's Question 19. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (f : ℕ → ℂ) (g : ℕ → ℕ),\n    (∀ n : ℕ, 1 ≤ n → 1 ≤ g n) →\n    pongsriiam_quasi_injective f → pongsriiam_quasi_injective g →\n    pongsriiam_quasi_injective (f ∘ g)\n",
+    "state": "preparing",
+    "target_digest": "7b8df1fd4f879ec43bc22291e81e44b5a17243dfc1d9ebaa8c464276392eeb4f"
+  },
+  "target_id": "proposition"
+}
